@@ -1,0 +1,134 @@
+/* === GLOBAL THEME (LIGHT / DARK) — Flat, No Gradients (except gold buttons) === */
+
+/* Text clarity everywhere */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Palette ---------- */
+:root {
+  /* Gold (keep gradient for buttons only) */
+  --gold1:#c9b27c;
+  --gold2:#b89d5a;
+
+  /* Shadows */
+  --shadow-md: 0 8px 24px rgba(0,0,0,.20);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,.28);
+}
+
+/* ---------- LIGHT MODE (flat) ---------- */
+.theme-light {
+  --bg: #f4efe8;         /* soft beige, no gradient */
+  --ink: #0a0a0a;        /* glossy black text */
+  --muted: #5c5c5c;
+
+  /* Surfaces */
+  --card: rgba(255,255,255,0.85);
+  --card-strong: rgba(255,255,255,0.95);
+  --glass: rgba(255,255,255,0.72);
+  --glass-strong: rgba(255,255,255,0.88);
+
+  --border: rgba(0,0,0,0.15);
+}
+
+/* ---------- DARK MODE (Piano Gloss PG3) ---------- */
+.theme-dark {
+  --bg: #000000;         /* pure glossy black base */
+  --ink: #ffffff;        /* glossy white text */
+  --muted: #c7c7c7;
+
+  /* Surfaces (very dark, crisp) */
+  --card: rgba(13,13,13,0.92);
+  --card-strong: rgba(18,18,18,0.94);
+  --glass: rgba(255,255,255,0.06);
+  --glass-strong: rgba(255,255,255,0.10);
+
+  /* Gold trim (T1) */
+  --border: rgba(212,175,55,0.22);
+}
+
+/* ---------- Base application surfaces ---------- */
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Force layout background to be flat (override old gradients) */
+.theme-light .layout-container,
+.theme-dark .layout-container {
+  background: var(--bg) !important;
+}
+
+/* Generic cards/surfaces (opt-in classes) */
+.surface      { background: var(--card);         border:1px solid var(--border); border-radius:14px; }
+.surface-strong{background: var(--card-strong);  border:1px solid var(--border); border-radius:14px; }
+
+/* Inputs */
+input, select, textarea {
+  color: var(--ink);
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--border);
+}
+.theme-dark input,
+.theme-dark select,
+.theme-dark textarea {
+  background: #111111;
+  border-color: rgba(255,255,255,0.18);
+  color: #ffffff;
+}
+input::placeholder, textarea::placeholder { color: var(--muted); }
+
+/* Tables */
+table { color: var(--ink); }
+.theme-dark thead tr { background:#0b0b0b; }
+.theme-dark thead th { color:#f2f2f2; border-bottom:2px solid var(--gold1); }
+
+/* Links / buttons (neutral) */
+a { color: var(--ink); }
+
+/* ---------- Piano Gloss Overlay (PG3 High Gloss) ---------- */
+/* Subtle reflective sheen applied above flat black (dark mode only). 
+   This is a super-low-opacity highlight; not a visible gradient wall. */
+.theme-dark body::before {
+  content:"";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  /* High-gloss “piano” reflection: a faint top highlight + soft angled sweep */
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,0.04), rgba(255,255,255,0.00) 180px),
+    linear-gradient(130deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.00) 35%, rgba(255,255,255,0.02) 55%, rgba(255,255,255,0.00) 70%);
+  z-index: 0;
+}
+
+/* Keep app content above gloss */
+#root, .layout-container { position: relative; z-index: 1; }
+
+/* ---------- Sidebar (light override: flat, no gradient) ---------- */
+.theme-light .sidebar {
+  background: #f2f2f2 !important;
+  border-right: 1px solid rgba(0,0,0,0.12);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 6px 0 18px rgba(0,0,0,0.12);
+}
+.theme-light .sidebar-item { color:#0a0a0a; }
+.theme-light .sidebar-item:hover { background: rgba(0,0,0,0.06); }
+.theme-light .sidebar-item.active { background: rgba(0,0,0,0.10); }
+
+/* ---------- Top-level text contrast helpers ---------- */
+.theme-light .dash-title,
+.theme-dark  .dash-title,
+.theme-light .vu-title,
+.theme-dark  .vu-title {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: currentColor;
+  background: none !important;
+}
+
+/* Toast/messages (match both modes) */
+.cu-msg.success, .eu-msg.success { color:#0f9d32; }
+.cu-msg.error,   .eu-msg.error   { color:#d93025; }

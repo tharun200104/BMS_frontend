@@ -1,0 +1,186 @@
+/* VIEW USERS – Premium Black & Gold Table */
+
+.vu-wrap {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.vu-head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.vu-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4px 0;
+}
+.vu-sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Search */
+.vu-search input {
+  min-width: 320px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--ink);
+  outline: none;
+}
+.vu-search input::placeholder { color: var(--muted); }
+.vu-search input:focus {
+  border-color: var(--gold1);
+  box-shadow: 0 0 4px var(--gold1);
+}
+
+/* Table Card */
+.vu-table-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* Table */
+.vu-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Header: black with gold accent line */
+.vu-table thead tr {
+  background: #0b0f17;
+}
+.vu-table thead th {
+  color: #e9e6d2;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--gold1);
+  letter-spacing: .3px;
+}
+
+/* Body rows */
+.vu-table tbody td {
+  font-size: 14px;
+  color: var(--ink);
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.vu-table tbody tr:hover {
+  background: rgba(255,255,255,0.04);
+}
+
+.vu-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 22px 0;
+}
+
+/* Status badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.badge-ok {
+  background: rgba(64, 190, 120, 0.2);
+  color: #40be78;
+  border: 1px solid rgba(64,190,120,0.35);
+}
+
+/* Actions */
+.vu-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.action {
+  font-size: 12.5px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--ink);
+  cursor: pointer;
+  margin-left: 6px;
+}
+.action.ghost:hover { filter: brightness(1.05); }
+.action.danger {
+  background: rgba(200, 0, 0, 0.18);
+  border: 1px solid rgba(200, 0, 0, 0.32);
+  color: #ff6b6b;
+}
+.action.danger:hover { filter: brightness(1.05); }
+
+/* Pagination */
+.vu-pager {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(255,255,255,0.02);
+  border-top: 1px solid var(--border);
+}
+.pg-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold1), var(--gold2));
+  color: #111;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pg-btn:disabled {
+  filter: grayscale(1);
+  opacity: .6;
+  cursor: not-allowed;
+}
+.pg-info { color: var(--ink); font-size: 13.5px; }
+
+/* Delete Modal */
+.vu-modal-backdrop{
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(3px);
+  display:flex; align-items:center; justify-content:center;
+  z-index: 500;
+}
+.vu-modal{
+  width: 100%; max-width: 440px;
+  background: rgba(15,15,18,0.92);
+  border: 1px solid rgba(212,175,55,0.22);
+  color: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+}
+.m-title{ margin: 0 0 6px 0; font-size: 20px; font-weight: 700; }
+.m-text{ margin: 0 0 14px 0; font-size: 14px; opacity: .9; }
+.m-actions{ display:flex; gap:10px; justify-content:flex-end; }
+
+.btn{
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn.ghost{ background: rgba(255,255,255,0.06); color: var(--ink); }
+.btn.warn{ background: linear-gradient(135deg, var(--gold1), var(--gold2)); color: #111; border: none; }
+.btn.danger{ background: rgba(200, 0, 0, 0.22); color:#ff7b7b; border: 1px solid rgba(200, 0, 0, 0.32); }

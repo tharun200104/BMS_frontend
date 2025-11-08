@@ -1,0 +1,55 @@
+:root {
+  /* Default = Nebula Dark */
+  --bg: #0f131a;
+  --panel: #141a22;
+  --panel-2: #1a2230;
+  --text: #e6edf6;
+  --muted: #8aa0b5;
+  --accent: #68b7d9;
+  --accent-2: #7ad0ff;
+  --danger: #ff6b6b;
+  --warning: #ffd166;
+  --success: #6be695;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --blur: saturate(180%) blur(12px);
+  --radius: 16px;
+}
+
+/* 🌤️ Astra Light Mode */
+[data-theme="light"] {
+  --bg: #f5f7fa;
+  --panel: #ffffff;
+  --panel-2: #eef1f5;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #006dff;
+  --accent-2: #4aa3ff;
+  --shadow: 0 4px 18px rgba(0,0,0,.06);
+  --blur: saturate(180%) blur(8px);
+}
+
+/* 🌙 Nebula Dark Mode (DEFAULT) */
+[data-theme="dark"] {
+  --bg: #0f131a;
+  --panel: #141a22;
+  --panel-2: #1a2230;
+  --text: #e6edf6;
+  --muted: #8aa0b5;
+  --accent: #68b7d9;
+  --accent-2: #7ad0ff;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --blur: saturate(180%) blur(12px);
+}
+
+/* ⚫ Cosmic Black (AMOLED) */
+[data-theme="black"] {
+  --bg: #000000;
+  --panel: #050505;
+  --panel-2: #0a0a0a;
+  --text: #f5f5f5;
+  --muted: #9ca3af;
+  --accent: #22c3ff;
+  --accent-2: #5ce4ff;
+  --shadow: none;
+  --blur: saturate(180%) blur(10px);
+}

@@ -1,0 +1,103 @@
+/* EDIT USER – mirrors Create User UI, with locked field style + modal M1 */
+
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+
+/* Reuse CreateUser container styles for exact match */
+.cu-container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  margin-top: 18px;
+  padding: 26px 34px;
+  border-radius: 14px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.cu-title { font-size: 26px; font-weight: 700; margin-bottom: 4px; color: var(--ink); text-align: center; }
+.cu-subtitle { font-size: 14px; opacity: .75; text-align: center; margin-bottom: 18px; color: var(--ink); }
+
+.cu-msg { width: 100%; padding: 10px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 16px; text-align: center; }
+.cu-msg.success { background: rgba(0, 200, 0, 0.18); border: 1px solid rgba(0, 150, 0, 0.32); color: #008b00; }
+.cu-msg.error { background: rgba(200, 0, 0, 0.18); border: 1px solid rgba(200, 0, 0, 0.32); color: #c30000; }
+
+.cu-form { display: flex; flex-direction: column; gap: 16px; }
+.cu-row { display: flex; flex-direction: column; gap: 6px; }
+.cu-row label { font-size: 14px; color: var(--ink); font-weight: 500; }
+
+.cu-row input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+  outline: none;
+}
+.cu-row input:focus { border-color: var(--gold1); box-shadow: 0 0 4px var(--gold1); }
+
+/* Password field with show/hide button */
+.cu-input-box { display: flex; align-items: center; gap: 8px; }
+.cu-input-box input { flex: 1; }
+.cu-input-box button {
+  padding: 9px 14px; border: none; border-radius: 8px;
+  background: linear-gradient(to right, var(--gold1), var(--gold2));
+  cursor: pointer; color: #111; font-weight: 600; font-size: 13px; transition: .25s;
+}
+.cu-input-box button:hover { filter: brightness(1.08); }
+
+/* Submit Button */
+.eu-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+.eu-btn { padding: 11px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.eu-btn.ghost { background: rgba(255,255,255,0.06); color: var(--ink); border: 1px solid var(--border); }
+.eu-btn.primary { background: linear-gradient(135deg, var(--gold1), var(--gold2)); color: #111; border: none; }
+.eu-btn.primary:disabled{ opacity:.6; cursor:not-allowed; }
+
+/* Live password rules */
+.pass-rules p { font-size: 12px; margin: 2px 0 0 4px; }
+.pass-rules .valid { color: #0f9d32; }
+.pass-rules .invalid { color: #d93025; }
+
+/* ---- Locked input style (D2 + L1) ---- */
+.eu-input { position: relative; }
+.eu-input input[disabled]{
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(0,0,0,0.18);
+  font-weight: 600;
+  cursor: not-allowed;
+}
+.eu-input.locked .lock{
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  opacity: .85;
+  pointer-events: none;
+  color: var(--ink);
+}
+
+/* Modal (M1: Black & Gold) */
+.eu-modal-backdrop{
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(3px);
+  display:flex; align-items:center; justify-content:center;
+  z-index: 500;
+}
+.eu-modal{
+  width: 100%; max-width: 460px;
+  background: rgba(15,15,18,0.92);
+  border: 1px solid rgba(212,175,55,0.22);
+  color: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+}
+.m-title{ margin: 0 0 6px 0; font-size: 20px; font-weight: 700; }
+.m-text{ margin: 0 0 14px 0; font-size: 14px; opacity: .9; }
+.m-actions{ display:flex; gap:10px; justify-content:flex-end; }
+.btn{ padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; font-weight: 700; }
+.btn.ghost{ background: rgba(255,255,255,0.06); color: var(--ink); }
+.btn.warn{ background: linear-gradient(135deg, var(--gold1), var(--gold2)); color: #111; border: none; }

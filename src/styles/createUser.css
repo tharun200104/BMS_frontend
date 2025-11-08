@@ -1,0 +1,140 @@
+/* CREATE USER PAGE */
+
+.cu-container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  margin-top: 18px;
+  padding: 26px 34px;
+  border-radius: 14px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.cu-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.cu-subtitle {
+  font-size: 14px;
+  opacity: .75;
+  text-align: center;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+
+/* Success / Error Message */
+.cu-msg {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.cu-msg.success {
+  background: rgba(0, 200, 0, 0.18);
+  border: 1px solid rgba(0, 150, 0, 0.32);
+  color: #008b00;
+}
+
+.cu-msg.error {
+  background: rgba(200, 0, 0, 0.18);
+  border: 1px solid rgba(200, 0, 0, 0.32);
+  color: #c30000;
+}
+
+/* Form */
+.cu-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cu-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cu-row label {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cu-row input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+  outline: none;
+}
+
+.cu-row input:focus {
+  border-color: var(--gold1);
+  box-shadow: 0 0 4px var(--gold1);
+}
+
+/* Input with Button inside */
+.cu-input-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cu-input-box input {
+  flex: 1;
+}
+
+
+
+.cu-input-box button:hover {
+  filter: brightness(1.08);
+}
+
+/* Submit Button */
+.cu-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--gold1), var(--gold2));
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+  margin-top: 8px;
+  transition: 0.25s;
+}
+
+.cu-btn:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 600px) {
+  .cu-container {
+    padding: 22px 20px;
+  }
+}
+
+.pass-rules p {
+  font-size: 12px;
+  margin: 2px 0 0 4px;
+}
+
+.pass-rules .valid {
+  color: #0f9d32; /* green */
+}
+
+.pass-rules .invalid {
+  color: #d93025; /* red */
+}
